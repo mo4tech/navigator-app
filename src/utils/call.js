@@ -4,6 +4,18 @@ import RNCallKeep from 'react-native-callkeep';
 
 const callerName = "New Order";
 
+// Android's dialer gives us one line of text and nothing else, so the order
+// reference is appended to it -- two alerts in a row are otherwise identical,
+// and a driver who misses one has no way to tell which order rang.
+const callLabelFor = (orderId) => {
+    const reference = String(orderId ?? '')
+        .replace(/^order_/i, '')
+        .slice(-6)
+        .toUpperCase();
+
+    return reference ? `${callerName} #${reference}` : callerName;
+};
+
 // Emitted when the driver answers the incoming call for an order. The payload is
 // the order id, since that's what is used as the call UUID.
 export const ORDER_CALL_ANSWERED = 'order:call-answered';
@@ -132,7 +144,8 @@ const fireCall = async (orderId) => {
         }
 
         try {
-            RNCallKeep.displayIncomingCall(orderId, callerName, callerName);
+            const label = callLabelFor(orderId);
+            RNCallKeep.displayIncomingCall(orderId, label, label);
         } catch (displayError) {
             console.error('Error displaying incoming call:', displayError);
             // Don't throw - just log the error so app doesn't crash
