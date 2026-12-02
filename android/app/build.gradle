@@ -103,6 +103,14 @@ android {
         // duplicate-resource build failure.
         resValue "string", "TRANSISTORSOFT_LICENSE_KEY", (project.env.get("TRANSISTORSOFT_LICENSE_KEY") ?: "")
 
+        // Google Maps key, read from .env for the same reason. AndroidManifest.xml
+        // points com.google.android.geo.API_KEY at this resource, so react-native-maps
+        // views need it; the main route map is OpenStreetMap in a WebView and does not.
+        // The JS side reads the same variable through react-native-config for geocoding
+        // and place details. Empty is as non-functional as the "AIza" stub it replaces,
+        // not worse. As above, do not also declare it in strings.xml.
+        resValue "string", "GOOGLE_MAPS_API_KEY", (project.env.get("GOOGLE_MAPS_API_KEY") ?: "")
+
         // React Native ships prebuilt .so files, so `reactNativeArchitectures`
         // alone does not keep them out of the APK -- every ABI gets packaged.
         // x86/x86_64 are emulator-only and accounted for 68 MB of a 151 MB
