@@ -9,6 +9,7 @@ import { useConfig } from '../contexts/ConfigContext';
 import { useLocation } from '../contexts/LocationContext';
 import { useStorage } from '../hooks/use-storage';
 import { SHIFT_ACTIVE_KEY, SHIFT_EVENT, buildSessionEvent, flushSessionQueue, getQueuedSessionEventCount, sendSessionEvent } from '../utils/driver-session';
+import { translate } from '../utils/localize';
 
 // A slow fix must never hold up the button -- an event without coordinates is
 // far better than no event at all.
@@ -69,10 +70,7 @@ const ShiftToggleButton = () => {
 
             if (message.includes('permission') && !permissionPromptedRef.current) {
                 permissionPromptedRef.current = true;
-                Alert.alert(
-                    'Location is off',
-                    'Your shift was recorded, but without a location. Turn on location access so your shift start and end are logged with where you are.'
-                );
+                Alert.alert(translate('ShiftToggleButton.locationOffTitle'), translate('ShiftToggleButton.locationOffMessage'));
             }
 
             return location?.coords ?? null;
@@ -103,15 +101,13 @@ const ShiftToggleButton = () => {
                 // Rejected outright, so it will never be retried -- the driver
                 // needs to know the record only exists on their phone.
                 Alert.alert(
-                    isOnShift ? 'Shift ended on this phone' : 'Shift started on this phone',
-                    'The server would not accept this change, so it has not been recorded. Please let dispatch know.'
+                    isOnShift ? translate('ShiftToggleButton.shiftEndedOnPhone') : translate('ShiftToggleButton.shiftStartedOnPhone'),
+                    translate('ShiftToggleButton.rejectedMessage')
                 );
             } else if (!delivered) {
                 Alert.alert(
-                    isOnShift ? 'Shift ended' : 'Shift started',
-                    stored
-                        ? 'Saved on your phone and will be sent automatically.'
-                        : 'Your phone could not save this change, so it may not reach dispatch. Please let them know.'
+                    isOnShift ? translate('ShiftToggleButton.shiftEnded') : translate('ShiftToggleButton.shiftStarted'),
+                    stored ? translate('ShiftToggleButton.storedMessage') : translate('ShiftToggleButton.notStoredMessage')
                 );
             }
         } finally {
@@ -145,15 +141,15 @@ const ShiftToggleButton = () => {
                         />
                     )}
                 </Button.Icon>
-                <Button.Text color={isOnShift ? '$errorText' : '$successText'} fontWeight='700'>
-                    {isOnShift ? 'End Shift' : 'Start Shift'}
+                <Button.Text color={isOnShift ? '$errorText' : '$successText'} fontWeight='700' numberOfLines={1}>
+                    {isOnShift ? translate('ShiftToggleButton.endShift') : translate('ShiftToggleButton.startShift')}
                 </Button.Text>
             </Button>
 
             {queuedCount > 0 && (
                 <XStack justifyContent='center'>
                     <Text fontSize={12} color='$textSecondary'>
-                        {queuedCount} shift {queuedCount === 1 ? 'update' : 'updates'} waiting to send
+                        {queuedCount === 1 ? translate('ShiftToggleButton.queuedOne') : translate('ShiftToggleButton.queuedMany', { count: queuedCount })}
                     </Text>
                 </XStack>
             )}

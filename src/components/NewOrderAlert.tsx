@@ -1,4 +1,4 @@
-import { faBan, faBoxOpen, faCheck, faClock, faFlagCheckered, faLocationDot, faRoute } from '@fortawesome/free-solid-svg-icons';
+import { faBoxOpen, faCheck, faClock, faFlagCheckered, faLocationDot, faRoute, faXmark } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-native-fontawesome';
 import { useEffect, useRef } from 'react';
 import { Modal, Platform, Vibration } from 'react-native';
@@ -8,6 +8,7 @@ import Animated, { Easing, FadeIn, FadeOut, SlideInDown, SlideOutDown, cancelAni
 import { Button, Text, XStack, YStack, useTheme } from 'tamagui';
 import { NEW_ORDER_CHANNEL_ID } from '../contexts/NotificationContext';
 import { formatDuration, formatMeters } from '../utils/format';
+import { translate } from '../utils/localize';
 
 // Buzz, pause, buzz -- attention-getting without being a continuous alarm.
 const VIBRATION_PATTERN = Platform.OS === 'android' ? [0, 400, 200, 400] : [0, 400, 200, 400];
@@ -36,7 +37,9 @@ const InfoRow = ({ icon, iconColor, label, value }) => (
             <FontAwesomeIcon icon={icon} size={12} color={iconColor} />
         </YStack>
         <YStack flex={1}>
-            <Text fontSize={10} color='$textSecondary' textTransform='uppercase' letterSpacing={0.5}>
+            {/* No uppercase/letterSpacing: Arabic has no case, and letter
+                spacing breaks the cursive joins between glyphs on Android. */}
+            <Text fontSize={11} color='$textSecondary'>
                 {label}
             </Text>
             <Text fontSize={13} color='$textPrimary' numberOfLines={1} fontWeight='600'>
@@ -78,8 +81,8 @@ const NewOrderAlert = ({ order, queuedCount = 0, onAccept, onDismiss }) => {
             // doesn't trip the navigation handler in DriverLayout.
             Notifications.postLocalNotification(
                 new Notification({
-                    title: 'New Order',
-                    body: 'A new order has been assigned to you.',
+                    title: translate('NewOrderAlert.title'),
+                    body: translate('NewOrderAlert.notificationBody'),
                     sound: 'default',
                     silent: false,
                     // Android 8+ requires a channel or the post is dropped without
@@ -157,56 +160,61 @@ const NewOrderAlert = ({ order, queuedCount = 0, onAccept, onDismiss }) => {
                         </YStack>
                         <YStack flex={1}>
                             <Text fontSize={19} fontWeight='800' color='$textPrimary'>
-                                New Order
+                                {translate('NewOrderAlert.title')}
                             </Text>
-                            <Text fontSize={12} color='$textSecondary' numberOfLines={1}>
-                                {trackingNumber ? trackingNumber : 'Assigned to you just now'}
+                            <Text fontSize={12} color='$textSecondary' numberOfLines={1} ellipsizeMode='middle'>
+                                {trackingNumber ? trackingNumber : translate('NewOrderAlert.assignedJustNow')}
                             </Text>
                         </YStack>
                         {queuedCount > 0 && (
                             <YStack bg='$secondary' borderWidth={1} borderColor='$borderColor' borderRadius='$10' px='$2.5' py='$1'>
                                 <Text fontSize={11} fontWeight='700' color='$textSecondary'>
-                                    +{queuedCount} more
+                                    {translate('NewOrderAlert.more', { count: queuedCount })}
                                 </Text>
                             </YStack>
                         )}
                     </XStack>
 
                     <YStack gap='$3' bg='$secondary' borderRadius='$4' borderWidth={1} borderColor='$borderColor' p='$3'>
-                        {pickup && <InfoRow icon={faLocationDot} iconColor={theme['$textPrimary'].val} label='Pickup' value={pickup} />}
-                        {dropoff && <InfoRow icon={faFlagCheckered} iconColor={theme['$textPrimary'].val} label='Dropoff' value={dropoff} />}
+                        {pickup && <InfoRow icon={faLocationDot} iconColor={theme['$textPrimary'].val} label={translate('NewOrderAlert.pickup')} value={pickup} />}
+                        {dropoff && <InfoRow icon={faFlagCheckered} iconColor={theme['$textPrimary'].val} label={translate('NewOrderAlert.dropoff')} value={dropoff} />}
                         {!pickup && !dropoff && (
                             <Text fontSize={13} color='$textSecondary'>
-                                Tap accept to view the full order details.
+                                {translate('NewOrderAlert.tapAccept')}
                             </Text>
                         )}
                     </YStack>
 
                     {(distance || time) && (
                         <XStack gap='$3'>
-                            {!!distance && <InfoRow icon={faRoute} iconColor={theme['$textPrimary'].val} label='Distance' value={formatMeters(distance)} />}
-                            {!!time && <InfoRow icon={faClock} iconColor={theme['$textPrimary'].val} label='Duration' value={formatDuration(time)} />}
+                            {!!distance && <InfoRow icon={faRoute} iconColor={theme['$textPrimary'].val} label={translate('NewOrderAlert.distance')} value={formatMeters(distance)} />}
+                            {!!time && <InfoRow icon={faClock} iconColor={theme['$textPrimary'].val} label={translate('NewOrderAlert.duration')} value={formatDuration(time)} />}
                         </XStack>
                     )}
 
+                    {/* Equal columns: an uneven split clipped the shorter button's
+                        label to "Dismi..." because its text could not shrink. */}
                     <XStack gap='$3' pt='$1'>
-                        <YStack flex={1}>
-                            <Button size='$5' onPress={onDismiss} bg='$error' borderColor='$errorBorder' borderWidth={1} pressStyle={{ opacity: 0.85, scale: 0.98 }}>
+                        {/* Closes the alert and nothing more: the order stays
+                            assigned and still shows in the list, so this must
+                            not read as refusing it. */}
+                        <YStack flex={1} flexBasis={0} minWidth={0}>
+                            <Button size='$5' px='$2' onPress={onDismiss} bg='$default' borderColor='$defaultBorder' borderWidth={1} pressStyle={{ opacity: 0.85, scale: 0.98 }}>
                                 <Button.Icon>
-                                    <FontAwesomeIcon icon={faBan} color={theme['$errorText'].val} />
+                                    <FontAwesomeIcon icon={faXmark} color={theme['$defaultText'].val} />
                                 </Button.Icon>
-                                <Button.Text color='$errorText' fontWeight='700'>
-                                    Dismiss Order
+                                <Button.Text color='$defaultText' fontWeight='700' numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.8} flexShrink={1}>
+                                    {translate('common.close')}
                                 </Button.Text>
                             </Button>
                         </YStack>
-                        <YStack flex={1.4}>
-                            <Button size='$5' onPress={onAccept} bg='$success' borderColor='$successBorder' borderWidth={1} pressStyle={{ opacity: 0.85, scale: 0.98 }}>
+                        <YStack flex={1} flexBasis={0} minWidth={0}>
+                            <Button size='$5' px='$2' onPress={onAccept} bg='$success' borderColor='$successBorder' borderWidth={1} pressStyle={{ opacity: 0.85, scale: 0.98 }}>
                                 <Button.Icon>
                                     <FontAwesomeIcon icon={faCheck} color={theme['$successText'].val} />
                                 </Button.Icon>
-                                <Button.Text color='$successText' fontWeight='700'>
-                                    Accept Order
+                                <Button.Text color='$successText' fontWeight='700' numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.8} flexShrink={1}>
+                                    {translate('OrderScreen.acceptOrder')}
                                 </Button.Text>
                             </Button>
                         </YStack>

@@ -16,6 +16,7 @@ import BackButton from '../components/BackButton';
 import CustomHeader from '../components/CustomHeader';
 import LoadingOverlay from '../components/LoadingOverlay';
 import SignatureCanvas from 'react-native-signature-canvas';
+import { translate } from '../utils/localize';
 
 const ProofOfDeliveryScreen = ({ route }) => {
     const theme = useTheme();
@@ -25,7 +26,7 @@ const ProofOfDeliveryScreen = ({ route }) => {
     const { setValue } = useTempStore();
     const { screenWidth, screenHeight } = useDimensions();
     const [isLoading, setIsLoading] = useState(false);
-    const [loadingOverlayMessage, setLoadingOverlayMessage] = useState('Capturing Proof of Delivery...');
+    const [loadingOverlayMessage, setLoadingOverlayMessage] = useState(translate('ProofOfDeliveryScreen.capturing'));
     const signatureScreenRef = useRef();
     const params = route.params ?? {};
     const activity = params.activity;
@@ -52,7 +53,7 @@ const ProofOfDeliveryScreen = ({ route }) => {
                 setValue('proof', { proof, activity, order: order.id, waypoint: waypoint?.id, entity: entity?.id });
                 navigation.goBack();
             } catch (err) {
-                toast.error(err.message ?? 'Unable to validate captured QR Code.');
+                toast.error(err.message ?? translate('ProofOfDeliveryScreen.qrError'));
                 console.warn('Error capturing QR code as proof:', err);
             } finally {
                 setIsLoading(false);
@@ -70,7 +71,7 @@ const ProofOfDeliveryScreen = ({ route }) => {
                 setValue('proof', { proof, activity, order: order.id, waypoint: waypoint?.id, entity: entity?.id });
                 navigation.goBack();
             } catch (err) {
-                toast.error(err.message ?? 'Something went wrong saving the signature.');
+                toast.error(err.message ?? translate('ProofOfDeliveryScreen.signatureError'));
                 console.warn('Error capturing signature as proof:', err);
             } finally {
                 setIsLoading(false);
@@ -108,7 +109,7 @@ const ProofOfDeliveryScreen = ({ route }) => {
                 setValue('proof', { proof, activity, order: order.id, waypoint: waypoint?.id, entity: entity?.id });
                 navigation.goBack();
             } catch (err) {
-                toast.error(err.message ?? 'Unable to upload captured photos.');
+                toast.error(err.message ?? translate('ProofOfDeliveryScreen.uploadError'));
                 console.warn('Error capturing photos as proof:', err);
             } finally {
                 setIsLoading(false);

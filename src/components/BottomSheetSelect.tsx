@@ -5,6 +5,7 @@ import { useTheme, View, Text, Button, XStack, YStack, Input } from 'tamagui';
 import { Portal } from '@gorhom/portal';
 import { titleize as titleizeString } from 'inflected';
 import useAppTheme from '../hooks/use-app-theme';
+import { translate } from '../utils/localize';
 
 const BottomSheetSelect = forwardRef(
     (
@@ -16,8 +17,8 @@ const BottomSheetSelect = forwardRef(
             optionValue,
             optionLabel,
             renderOption,
-            placeholder = 'Select an option',
-            searchPlaceholder = 'Search options',
+            placeholder = translate('common.selectAnOption'),
+            searchPlaceholder = translate('common.searchOptions'),
             title,
             portalHost = 'MainPortal',
             snapTo = '90%',

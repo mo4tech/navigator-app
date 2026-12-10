@@ -17,7 +17,33 @@
         "confirmation": "Confirmation",
         "ok": "OK",
         "done": "Done",
-        "tryAgain": "Try Again"
+        "tryAgain": "Try Again",
+        "accept": "Accept",
+        "dismiss": "Dismiss",
+        "close": "Close",
+        "view": "View",
+        "download": "Download",
+        "remove": "Remove",
+        "search": "Search",
+        "gallery": "Gallery",
+        "none": "None",
+        "enabled": "Enabled",
+        "disabled": "Disabled",
+        "selectAnOption": "Select an option",
+        "searchOptions": "Search options",
+        "inputAmount": "Input amount",
+        "searchCurrencies": "Search currencies",
+        "inputVolume": "Input volume",
+        "searchUnit": "Search unit",
+        "addNewLocation": "Add New Location",
+        "typeAMessage": "Type a message",
+        "noParticipants": "No participants",
+        "noCustomers": "No customers",
+        "reply": "Reply",
+        "areYouSure": "Are you sure you want to proceed?",
+        "enterYourName": "Enter your name",
+        "confirmDeletion": "Confirm Deletion",
+        "error": "Error"
     },
     "buttons": {
         "continueWithPhone": "Continue with Phone",
@@ -163,7 +189,51 @@
         "driver_enroute": "Driver en-route",
         "pending": "Pending",
         "in_progress": "In progress",
-        "completed": "Completed"
+        "completed": "Completed",
+        "order_completed": "Order completed",
+        "order_delivered": "Order delivered",
+        "order_canceled": "Order canceled",
+        "canceled": "Canceled",
+        "started": "Started",
+        "assigned": "Assigned",
+        "active": "Active",
+        "incomplete": "Incomplete",
+        "failed": "Failed",
+        "unable": "Unable",
+        "enroute": "En-route",
+        "pickup_ready": "Ready for pickup",
+        "live": "Live",
+        "disabled": "Disabled",
+        "duplicate": "Duplicate",
+        "requires_update": "Requires update",
+        "in_review": "In review",
+        "pending_review": "Pending review",
+        "backlogged": "Backlogged",
+        "re_opened": "Re-opened",
+        "escalated": "Escalated",
+        "critical": "Critical",
+        "draft": "Draft",
+        "submitted": "Submitted",
+        "approved": "Approved",
+        "rejected": "Rejected",
+        "revised": "Revised",
+        "archived": "Archived",
+        "confirmed": "Confirmed",
+        "pending_approval": "Pending approval",
+        "low": "Low",
+        "medium": "Medium",
+        "high": "High",
+        "operational": "Operational",
+        "vehicle": "Vehicle",
+        "driver": "Driver",
+        "route": "Route",
+        "payload_cargo": "Payload cargo",
+        "software_technical": "Software / technical",
+        "customer": "Customer",
+        "security": "Security",
+        "environmental_sustainability": "Environmental sustainability",
+        "scheduled_maintenance": "Scheduled maintenance",
+        "operational_suggestion": "Operational suggestion"
     },
     "BootScreen": {
         "missingRequiredConfigurationKeys": "Missing required configuration keys"
@@ -210,7 +280,20 @@
         "unconfiguredApp": "Looks like you haven't properly configured your app.",
         "envMissing": "is missing from environment!"
     },
-    "DriverReportScreen": {},
+    "DriverReportScreen": {
+        "status": "Status:",
+        "priority": "Priority:",
+        "report": "Report:",
+        "type": "Type:",
+        "category": "Category:",
+        "vehicle": "Vehicle:",
+        "reporter": "Reporter:",
+        "odometer": "Odometer:",
+        "volume": "Volume:",
+        "cost": "Cost:",
+        "fuelReports": "Fuel Reports",
+        "issues": "Issues"
+    },
     "LocationPermissionScreen": {
         "enableLocationServices": "Enable Location Services",
         "enableLocationPrompt": "We need your location to provide real-time tracking and updates. Please allow access to continue.",
@@ -230,5 +313,159 @@
         "cannotCall": "This phone can't start a call.",
         "cannotEmail": "No email app is set up on this phone.",
         "cannotChat": "Couldn't open a chat with this customer. Please try again."
+    },
+    "units": {
+        "km": "km",
+        "meters": "meters",
+        "hour": "h",
+        "minute": "m",
+        "second": "s",
+        "away": "{{distance}} away",
+        "justNow": "Just now",
+        "yesterday": "Yesterday",
+        "minutesAgo": "{{count}} minutes ago",
+        "oneMinuteAgo": "1 minute ago"
+    },
+    "NewOrderAlert": {
+        "title": "New Order",
+        "assignedJustNow": "Assigned to you just now",
+        "tapAccept": "Tap accept to view the full order details.",
+        "pickup": "Pickup",
+        "dropoff": "Dropoff",
+        "distance": "Distance",
+        "duration": "Duration",
+        "more": "+{{count}} more",
+        "notificationBody": "A new order has been assigned to you."
+    },
+    "AdhocOrderCard": {
+        "orderAvailableNearby": "Order Available Nearby: {{distance}}",
+        "pickupDestination": "Pickup Destination",
+        "accepting": "Accepting and assigning order...",
+        "viewDetails": "View Details"
+    },
+    "ShiftToggleButton": {
+        "startShift": "Start Shift",
+        "endShift": "End Shift",
+        "locationOffTitle": "Location is off",
+        "locationOffMessage": "Your shift was recorded, but without a location. Turn on location access so your shift start and end are logged with where you are.",
+        "shiftStartedOnPhone": "Shift started on this phone",
+        "shiftEndedOnPhone": "Shift ended on this phone",
+        "rejectedMessage": "The server would not accept this change, so it has not been recorded. Please let dispatch know.",
+        "shiftStarted": "Shift started",
+        "shiftEnded": "Shift ended",
+        "storedMessage": "Saved on your phone and will be sent automatically.",
+        "notStoredMessage": "Your phone could not save this change, so it may not reach dispatch. Please let them know.",
+        "queuedOne": "1 shift update waiting to send",
+        "queuedMany": "{{count}} shift updates waiting to send"
+    },
+    "OrderWaypointList": {
+        "tapToExpand": "Tap to expand",
+        "tapToCollapse": "Tap to collapse"
+    },
+    "OrderTotal": {
+        "deliveryFee": "Delivery Fee",
+        "deliveryTip": "Delivery Tip",
+        "total": "Total",
+        "subtotal": "Subtotal",
+        "tip": "Tip"
+    },
+    "OrderDocumentFiles": {
+        "empty": "No Documents or Files.",
+        "downloadComplete": "Download Complete",
+        "downloadCompleteMessage": "Image saved to your Photos Gallery.",
+        "downloadFailed": "Download Failed",
+        "downloadError": "There was an error downloading the file."
+    },
+    "OrderPayloadEntities": {
+        "empty": "Empty Payload."
+    },
+    "OrderProofOfDelivery": {
+        "empty": "No Proof of Delivery Captured."
+    },
+    "OrderActivitySelect": {
+        "requiresPod": "Requires proof of delivery"
+    },
+    "CameraCapture": {
+        "loading": "Loading camera or awaiting permission...",
+        "photoCaptured": "Photo captured.",
+        "photoAdded": "Photo added from gallery."
+    },
+    "Comment": {
+        "deleteTitle": "Delete Comment",
+        "deleteMessage": "Are you sure you want to delete this comment?",
+        "writeAReply": "Write a reply...",
+        "publishReply": "Publish Reply",
+        "writeAComment": "Write a comment...",
+        "publishComment": "Publish Comment",
+        "invalidTitle": "Invalid Comment",
+        "invalidMessage": "Comment must be at least 2 characters."
+    },
+    "ChatParticipantsScreen": {
+        "removeMessage": "Are you sure you wish to remove this participant from the chat?",
+        "removeParticipant": "Remove Participant",
+        "addParticipant": "Add Participant",
+        "selectParticipant": "Select Participant"
+    },
+    "QrCodeScanner": {
+        "noCamera": "No camera available"
+    },
+    "FuelReportForm": {
+        "publish": "Publish Fuel Report",
+        "selectStatus": "Select Fuel Report Status",
+        "odometerPlaceholder": "Input your current odometer...",
+        "volumePlaceholder": "Input fuel volume...",
+        "costPlaceholder": "Input fuel costs...",
+        "update": "Update Fuel Report"
+    },
+    "IssueForm": {
+        "publish": "Publish Issue",
+        "selectType": "Select Issue Type",
+        "selectCategory": "Select Issue Category",
+        "selectPriority": "Select Issue Priority",
+        "selectStatus": "Select Issue Status",
+        "reportTitle": "Issue Report",
+        "reportPlaceholder": "Type your issue report...",
+        "save": "Save Issue"
+    },
+    "EditLocationScreen": {
+        "addressSaved": "Address saved.",
+        "unableSelectType": "Unable to select location type.",
+        "labelPlaceholder": "Address label or name",
+        "street1Placeholder": "Street address or P.O. Box",
+        "street2Placeholder": "Apt, suite, unit, building, floor, etc.",
+        "neighborhoodPlaceholder": "Neighborhood",
+        "cityPlaceholder": "City or town",
+        "postalCodePlaceholder": "Postal or zip code",
+        "instructionsPlaceholder": "Additional instructions for the courier",
+        "apartment": "Apartment",
+        "house": "House",
+        "office": "Office"
+    },
+    "CreateAccountScreen": {
+        "invalidPhone": "Invalid phone number provided."
+    },
+    "FuelReportScreen": {
+        "deleteMessage": "Are you sure you want to delete this Fuel Report?",
+        "deleteAction": "Delete Fuel Report",
+        "deleting": "Deleting Fuel Report..."
+    },
+    "IssueScreen": {
+        "deleteMessage": "Are you sure you want to delete this Issue?",
+        "deleteAction": "Delete Issue",
+        "deleting": "Deleting Issue..."
+    },
+    "EntityScreen": {
+        "details": "Details",
+        "internalId": "Internal ID",
+        "trackingNumber": "Tracking Number",
+        "type": "Type",
+        "dimensions": "Dimensions (L x W x H)",
+        "weight": "Weight"
+    },
+    "ProofOfDeliveryScreen": {
+        "capturing": "Capturing Proof of Delivery...",
+        "qrError": "Unable to validate captured QR Code.",
+        "signatureError": "Something went wrong saving the signature.",
+        "uploadError": "Unable to upload captured photos."
     }
 }

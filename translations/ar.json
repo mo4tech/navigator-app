@@ -17,7 +17,33 @@
         "confirmation": "تأكيد",
         "ok": "موافق",
         "done": "تم",
-        "tryAgain": "حاول مرة أخرى"
+        "tryAgain": "حاول مرة أخرى",
+        "accept": "قبول",
+        "dismiss": "رفض",
+        "close": "إغلاق",
+        "view": "عرض",
+        "download": "تنزيل",
+        "remove": "إزالة",
+        "search": "بحث",
+        "gallery": "المعرض",
+        "none": "لا يوجد",
+        "enabled": "مُفعَّل",
+        "disabled": "معطَّل",
+        "selectAnOption": "اختر خيارًا",
+        "searchOptions": "ابحث في الخيارات",
+        "inputAmount": "أدخل المبلغ",
+        "searchCurrencies": "ابحث عن عملة",
+        "inputVolume": "أدخل الكمية",
+        "searchUnit": "ابحث عن وحدة",
+        "addNewLocation": "إضافة موقع جديد",
+        "typeAMessage": "اكتب رسالة",
+        "noParticipants": "لا يوجد مشاركون",
+        "noCustomers": "لا يوجد عملاء",
+        "reply": "رد",
+        "areYouSure": "هل أنت متأكد أنك تريد المتابعة؟",
+        "enterYourName": "أدخل اسمك",
+        "confirmDeletion": "تأكيد الحذف",
+        "error": "خطأ"
     },
     "buttons": {
         "continueWithPhone": "متابعة باستخدام الهاتف",
@@ -163,7 +189,51 @@
         "driver_enroute": "السائق في الطريق",
         "pending": "مُعلَّق",
         "in_progress": "في تقدم",
-        "completed": "مكتمل"
+        "completed": "مكتمل",
+        "order_completed": "تم إكمال الطلب",
+        "order_delivered": "تم تسليم الطلب",
+        "order_canceled": "تم إلغاء الطلب",
+        "canceled": "ملغي",
+        "started": "بدأ",
+        "assigned": "تم التعيين",
+        "active": "نشط",
+        "incomplete": "غير مكتمل",
+        "failed": "فشل",
+        "unable": "تعذَّر",
+        "enroute": "في الطريق",
+        "pickup_ready": "جاهز للاستلام",
+        "live": "مباشر",
+        "disabled": "معطَّل",
+        "duplicate": "مكرر",
+        "requires_update": "يتطلب تحديثًا",
+        "in_review": "قيد المراجعة",
+        "pending_review": "في انتظار المراجعة",
+        "backlogged": "مؤجَّل",
+        "re_opened": "أُعيد فتحه",
+        "escalated": "تم تصعيده",
+        "critical": "حرج",
+        "draft": "مسودة",
+        "submitted": "تم الإرسال",
+        "approved": "معتمد",
+        "rejected": "مرفوض",
+        "revised": "تمت مراجعته",
+        "archived": "مؤرشف",
+        "confirmed": "مؤكَّد",
+        "pending_approval": "في انتظار الموافقة",
+        "low": "منخفض",
+        "medium": "متوسط",
+        "high": "مرتفع",
+        "operational": "تشغيلي",
+        "vehicle": "المركبة",
+        "driver": "السائق",
+        "route": "المسار",
+        "payload_cargo": "الشحنة",
+        "software_technical": "البرمجيات / تقني",
+        "customer": "العميل",
+        "security": "الأمان",
+        "environmental_sustainability": "الاستدامة البيئية",
+        "scheduled_maintenance": "صيانة مجدولة",
+        "operational_suggestion": "اقتراح تشغيلي"
     },
     "BootScreen": {
         "missingRequiredConfigurationKeys": "مفاتيح التكوين المطلوبة مفقودة"
@@ -210,7 +280,20 @@
         "unconfiguredApp": "يبدو أنك لم تقم بتكوين تطبيقك بشكل صحيح.",
         "envMissing": "مفقود من البيئة!"
     },
-    "DriverReportScreen": {},
+    "DriverReportScreen": {
+        "status": "الحالة:",
+        "priority": "الأولوية:",
+        "report": "التقرير:",
+        "type": "النوع:",
+        "category": "الفئة:",
+        "vehicle": "المركبة:",
+        "reporter": "مُقدِّم البلاغ:",
+        "odometer": "عداد المسافة:",
+        "volume": "الكمية:",
+        "cost": "التكلفة:",
+        "fuelReports": "تقارير الوقود",
+        "issues": "المشكلات"
+    },
     "LocationPermissionScreen": {
         "enableLocationServices": "تفعيل خدمات الموقع",
         "enableLocationPrompt": "نحتاج إلى موقعك لتوفير التتبع والتحديثات في الوقت الفعلي. يرجى السماح بالوصول للمتابعة.",
@@ -230,5 +313,159 @@
         "cannotCall": "لا يمكن إجراء مكالمة من هذا الهاتف.",
         "cannotEmail": "لا يوجد تطبيق بريد إلكتروني على هذا الهاتف.",
         "cannotChat": "تعذر فتح محادثة مع هذا العميل. برجاء المحاولة مرة أخرى."
+    },
+    "units": {
+        "km": "كم",
+        "meters": "متر",
+        "hour": "س",
+        "minute": "د",
+        "second": "ث",
+        "away": "يبعد {{distance}}",
+        "justNow": "الآن",
+        "yesterday": "أمس",
+        "minutesAgo": "منذ {{count}} دقيقة",
+        "oneMinuteAgo": "منذ دقيقة"
+    },
+    "NewOrderAlert": {
+        "title": "طلب جديد",
+        "assignedJustNow": "تم تعيينه لك الآن",
+        "tapAccept": "اضغط على قبول لعرض تفاصيل الطلب كاملة.",
+        "pickup": "الاستلام",
+        "dropoff": "التسليم",
+        "distance": "المسافة",
+        "duration": "المدة",
+        "more": "+{{count}} أخرى",
+        "notificationBody": "تم تعيين طلب جديد لك."
+    },
+    "AdhocOrderCard": {
+        "orderAvailableNearby": "طلب متاح بالقرب منك: {{distance}}",
+        "pickupDestination": "موقع الاستلام",
+        "accepting": "جارٍ قبول الطلب وتعيينه...",
+        "viewDetails": "عرض التفاصيل"
+    },
+    "ShiftToggleButton": {
+        "startShift": "بدء الوردية",
+        "endShift": "إنهاء الوردية",
+        "locationOffTitle": "خدمة الموقع متوقفة",
+        "locationOffMessage": "تم تسجيل ورديتك، لكن بدون موقع. فعِّل الوصول إلى الموقع ليتم تسجيل بداية ونهاية ورديتك مع مكانك.",
+        "shiftStartedOnPhone": "تم بدء الوردية على هذا الهاتف",
+        "shiftEndedOnPhone": "تم إنهاء الوردية على هذا الهاتف",
+        "rejectedMessage": "لم يقبل الخادم هذا التغيير، لذلك لم يتم تسجيله. يرجى إبلاغ غرفة التحكم.",
+        "shiftStarted": "تم بدء الوردية",
+        "shiftEnded": "تم إنهاء الوردية",
+        "storedMessage": "تم الحفظ على هاتفك وسيتم إرساله تلقائيًا.",
+        "notStoredMessage": "لم يتمكن هاتفك من حفظ هذا التغيير، وقد لا يصل إلى غرفة التحكم. يرجى إبلاغهم.",
+        "queuedOne": "تحديث وردية واحد في انتظار الإرسال",
+        "queuedMany": "{{count}} تحديثات وردية في انتظار الإرسال"
+    },
+    "OrderWaypointList": {
+        "tapToExpand": "اضغط للتوسيع",
+        "tapToCollapse": "اضغط للطي"
+    },
+    "OrderTotal": {
+        "deliveryFee": "رسوم التوصيل",
+        "deliveryTip": "إكرامية التوصيل",
+        "total": "الإجمالي",
+        "subtotal": "المجموع الفرعي",
+        "tip": "إكرامية"
+    },
+    "OrderDocumentFiles": {
+        "empty": "لا توجد مستندات أو ملفات.",
+        "downloadComplete": "اكتمل التنزيل",
+        "downloadCompleteMessage": "تم حفظ الصورة في معرض الصور.",
+        "downloadFailed": "فشل التنزيل",
+        "downloadError": "حدث خطأ أثناء تنزيل الملف."
+    },
+    "OrderPayloadEntities": {
+        "empty": "لا توجد شحنة."
+    },
+    "OrderProofOfDelivery": {
+        "empty": "لم يتم التقاط إثبات تسليم."
+    },
+    "OrderActivitySelect": {
+        "requiresPod": "يتطلب إثبات تسليم"
+    },
+    "CameraCapture": {
+        "loading": "جارٍ تحميل الكاميرا أو في انتظار الإذن...",
+        "photoCaptured": "تم التقاط الصورة.",
+        "photoAdded": "تمت إضافة الصورة من المعرض."
+    },
+    "Comment": {
+        "deleteTitle": "حذف التعليق",
+        "deleteMessage": "هل أنت متأكد أنك تريد حذف هذا التعليق؟",
+        "writeAReply": "اكتب ردًا...",
+        "publishReply": "نشر الرد",
+        "writeAComment": "اكتب تعليقًا...",
+        "publishComment": "نشر التعليق",
+        "invalidTitle": "تعليق غير صالح",
+        "invalidMessage": "يجب ألا يقل التعليق عن حرفين."
+    },
+    "ChatParticipantsScreen": {
+        "removeMessage": "هل أنت متأكد أنك تريد إزالة هذا المشارك من الدردشة؟",
+        "removeParticipant": "إزالة المشارك",
+        "addParticipant": "إضافة مشارك",
+        "selectParticipant": "اختر مشاركًا"
+    },
+    "QrCodeScanner": {
+        "noCamera": "لا توجد كاميرا متاحة"
+    },
+    "FuelReportForm": {
+        "publish": "نشر تقرير الوقود",
+        "selectStatus": "اختر حالة تقرير الوقود",
+        "odometerPlaceholder": "أدخل قراءة عداد المسافة الحالية...",
+        "volumePlaceholder": "أدخل كمية الوقود...",
+        "costPlaceholder": "أدخل تكلفة الوقود...",
+        "update": "تحديث تقرير الوقود"
+    },
+    "IssueForm": {
+        "publish": "نشر المشكلة",
+        "selectType": "اختر نوع المشكلة",
+        "selectCategory": "اختر فئة المشكلة",
+        "selectPriority": "اختر أولوية المشكلة",
+        "selectStatus": "اختر حالة المشكلة",
+        "reportTitle": "تقرير المشكلة",
+        "reportPlaceholder": "اكتب تقرير المشكلة...",
+        "save": "حفظ المشكلة"
+    },
+    "EditLocationScreen": {
+        "addressSaved": "تم حفظ العنوان.",
+        "unableSelectType": "تعذَّر اختيار نوع الموقع.",
+        "labelPlaceholder": "اسم العنوان أو تسميته",
+        "street1Placeholder": "عنوان الشارع أو صندوق البريد",
+        "street2Placeholder": "شقة، جناح، وحدة، مبنى، طابق، إلخ.",
+        "neighborhoodPlaceholder": "الحي",
+        "cityPlaceholder": "المدينة أو البلدة",
+        "postalCodePlaceholder": "الرمز البريدي",
+        "instructionsPlaceholder": "تعليمات إضافية للمندوب",
+        "apartment": "شقة",
+        "house": "منزل",
+        "office": "مكتب"
+    },
+    "CreateAccountScreen": {
+        "invalidPhone": "رقم الهاتف المُدخل غير صالح."
+    },
+    "FuelReportScreen": {
+        "deleteMessage": "هل أنت متأكد أنك تريد حذف تقرير الوقود هذا؟",
+        "deleteAction": "حذف تقرير الوقود",
+        "deleting": "جارٍ حذف تقرير الوقود..."
+    },
+    "IssueScreen": {
+        "deleteMessage": "هل أنت متأكد أنك تريد حذف هذه المشكلة؟",
+        "deleteAction": "حذف المشكلة",
+        "deleting": "جارٍ حذف المشكلة..."
+    },
+    "EntityScreen": {
+        "details": "التفاصيل",
+        "internalId": "المعرف الداخلي",
+        "trackingNumber": "رقم التتبع",
+        "type": "النوع",
+        "dimensions": "الأبعاد (الطول × العرض × الارتفاع)",
+        "weight": "الوزن"
+    },
+    "ProofOfDeliveryScreen": {
+        "capturing": "جارٍ التقاط إثبات التسليم...",
+        "qrError": "تعذَّر التحقق من رمز QR الممسوح.",
+        "signatureError": "حدث خطأ أثناء حفظ التوقيع.",
+        "uploadError": "تعذَّر رفع الصور الملتقطة."
     }
 }

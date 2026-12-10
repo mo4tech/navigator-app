@@ -2,6 +2,7 @@ import { Alert } from 'react-native';
 import { View, Text, Button, YStack, XStack, useTheme } from 'tamagui';
 import { FontAwesomeIcon } from '@fortawesome/react-native-fontawesome';
 import { faTriangleExclamation, faCheck } from '@fortawesome/free-solid-svg-icons';
+import { translate } from '../utils/localize';
 
 interface AlertPromptBoxProps {
     show: boolean;
@@ -19,17 +20,17 @@ const AlertPromptBox: React.FC<AlertPromptBoxProps> = ({
     prompt,
     promptTitle,
     onConfirm,
-    confirmButtonText = 'Confirm',
+    confirmButtonText = translate('common.confirm'),
     confirmAlertButtonText = 'OK',
-    confirmTitle = 'Confirmation',
-    confirmMessage = 'Are you sure you want to proceed?',
+    confirmTitle = translate('common.confirmation'),
+    confirmMessage = translate('common.areYouSure'),
     colorScheme = 'blue',
     ...props
 }) => {
     const theme = useTheme();
     const handlePress = () => {
         Alert.alert(confirmTitle, confirmMessage, [
-            { text: 'Cancel', style: 'cancel' },
+            { text: translate('common.cancel'), style: 'cancel' },
             { text: confirmAlertButtonText, onPress: () => onConfirm() },
         ]);
     };

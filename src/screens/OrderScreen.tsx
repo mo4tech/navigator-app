@@ -1,5 +1,5 @@
 import { Order, Place } from '@fleetbase/sdk';
-import { faBan, faCheck, faFlagCheckered, faPaperPlane, faPenToSquare } from '@fortawesome/free-solid-svg-icons';
+import { faCheck, faFlagCheckered, faPaperPlane, faPenToSquare } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-native-fontawesome';
 import { PortalHost } from '@gorhom/portal';
 import { useNavigation } from '@react-navigation/native';
@@ -57,7 +57,7 @@ const OrderScreen = ({ route }) => {
     const { location } = useLocation();
     const { listen } = useSocketClusterClient();
     const { runWithLoading, isLoading } = usePromiseWithLoading();
-    const { updateStorageOrder, setDimissedOrders } = useOrderManager();
+    const { updateStorageOrder } = useOrderManager();
     const { store, removeValue } = useTempStore();
     const [order, setOrder] = useState(new Order(params.order, adapter));
     const [activityLoading, setActivityLoading] = useState();
@@ -379,22 +379,6 @@ const OrderScreen = ({ route }) => {
         ]);
     }, [order, driver, setIsAccepting]);
 
-    const handleAdhocDismissal = useCallback(() => {
-        Alert.alert(translate('OrderScreen.dismissAdhocTitle'), translate('OrderScreen.dismissAdhocMessage'), [
-            {
-                text: translate('OrderScreen.cancel'),
-                style: 'cancel',
-            },
-            {
-                text: translate('OrderScreen.ok'),
-                onPress: () => {
-                    setDimissedOrders((prevDismissedOrders) => [...prevDismissedOrders, order.id]);
-                    navigation.goBack();
-                },
-            },
-        ]);
-    }, [order, setDimissedOrders]);
-
     useEffect(() => {
         if (!order) return;
         // If order has no adapter set - this is not good
@@ -487,16 +471,18 @@ const OrderScreen = ({ route }) => {
                                 />
                             </YStack>
                             <XStack flex={1} justifyContent='space-between'>
-                                <YStack flex={1}>
-                                    <Text color={isDarkMode ? '$textPrimary' : '$gray-100'} fontSize={19} fontWeight='bold'>
+                                <YStack flex={1} minWidth={0}>
+                                    {/* A tracking number has no spaces, so it broke
+                                        mid-token onto a second line without these. */}
+                                    <Text color={isDarkMode ? '$textPrimary' : '$gray-100'} fontSize={19} fontWeight='bold' numberOfLines={1} ellipsizeMode='middle'>
                                         {order.getAttribute('tracking_number.tracking_number')}
                                     </Text>
                                     <Text color={isDarkMode ? '$textPrimary' : '$gray-200'} fontSize={15}>
                                         {formatDate(new Date(order.getAttribute('created_at')), 'PP HH:mm')}
                                     </Text>
                                 </YStack>
-                                <YStack>
-                                    <Badge status={order.getAttribute('status')} />
+                                <YStack flexShrink={0} ml='$2'>
+                                    <Badge status={order.getAttribute('status')} numberOfLines={1} />
                                 </YStack>
                             </XStack>
                         </XStack>
@@ -526,15 +512,14 @@ const OrderScreen = ({ route }) => {
                     <XStack space='$2' ml={-5}>
                         {isIncomingAdhoc && (
                             <XStack flex={1} space='$2' ml={5}>
-                                <Button onPress={handleAdhocAccept} flex={1} bg='$success' borderWidth={1} borderColor='$successBorder' disabled={isAccepting}>
+                                {/* Without the shrink/scale props these labels
+                                    clipped to "قبول..." when another action
+                                    button shared the row. */}
+                                <Button onPress={handleAdhocAccept} flex={1} minWidth={0} px='$2' bg='$success' borderWidth={1} borderColor='$successBorder' disabled={isAccepting}>
                                     <Button.Icon>{isAccepting ? <Spinner color='$successText' /> : <FontAwesomeIcon icon={faCheck} color={theme.successText.val} />}</Button.Icon>
-                                    <Button.Text color='$successText'>{translate('OrderScreen.acceptOrder')}</Button.Text>
-                                </Button>
-                                <Button onPress={handleAdhocDismissal} flex={1} bg='$error' borderWidth={1} borderColor='$errorBorder' disabled={isAccepting}>
-                                    <Button.Icon>
-                                        <FontAwesomeIcon icon={faBan} color={theme.errorText.val} />
-                                    </Button.Icon>
-                                    <Button.Text color='$errorText'>{translate('OrderScreen.dismissOrder')}</Button.Text>
+                                    <Button.Text color='$successText' numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75} flexShrink={1}>
+                                        {translate('OrderScreen.acceptOrder')}
+                                    </Button.Text>
                                 </Button>
                             </XStack>
                         )}
@@ -618,11 +603,19 @@ const OrderScreen = ({ route }) => {
                         <Separator />
                         <SectionInfoLine title={translate('OrderScreen.totalDistance')} value={formatMeters(trackerData.total_distance)} />
                         <Separator />
-                        <SectionInfoLine title={translate('OrderScreen.startTime')} value={trackerData.start_time ? '-' : trackerData.start_time} />
+                        {/* This read `start_time ? '-' : start_time`, so it showed
+                            a dash whenever a start time actually existed. */}
+                        <SectionInfoLine title={translate('OrderScreen.startTime')} value={trackerData.start_time ? formatDate(new Date(trackerData.start_time), 'PP HH:mm') : '-'} />
                         <Separator />
                         <SectionInfoLine title={translate('OrderScreen.currentEta')} value={trackerData.current_destination_eta === -1 ? translate('OrderScreen.na') : formatDuration(trackerData.current_destination_eta)} />
                         <Separator />
-                        <SectionInfoLine title={translate('OrderScreen.ect')} value={trackerData.estimated_completion_time_formatted} />
+                        {/* The API also sends a pre-formatted English string
+                            ("Dec 8th, 2026 16:49"); format the raw ISO value
+                            instead so it follows the app's locale. */}
+                        <SectionInfoLine
+                            title={translate('OrderScreen.ect')}
+                            value={trackerData.estimated_completion_time ? formatDate(new Date(trackerData.estimated_completion_time), 'PP HH:mm') : trackerData.estimated_completion_time_formatted}
+                        />
                     </YStack>
                 </YStack>
                 <SectionHeader title={translate('OrderScreen.orderNotes')} />

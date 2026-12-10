@@ -14,6 +14,7 @@ import useAppTheme from '../hooks/use-app-theme';
 import PlaceMapView from './PlaceMapView';
 import Spacer from './Spacer';
 import Badge from './Badge';
+import { translate } from '../utils/localize';
 
 const OrderActivitySelect = forwardRef(({ onChange, waypoint, activities = [], snapTo = '100%', isLoading = false, activityLoading, portalHost = 'MainPortal', ...props }, ref) => {
     const theme = useTheme();
@@ -85,7 +86,7 @@ const OrderActivitySelect = forwardRef(({ onChange, waypoint, activities = [], s
                                     space='$2'
                                 >
                                     <FontAwesomeIcon icon={faLightbulb} color={theme['$warningText'].val} />
-                                    <Text color='$warningText'>Requires proof of delivery</Text>
+                                    <Text color='$warningText'>{translate('OrderActivitySelect.requiresPod')}</Text>
                                 </XStack>
                             )}
                         </YStack>

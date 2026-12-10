@@ -44,11 +44,17 @@ const DriverDashboardScreen = () => {
                         </Text>
                         <XStack flexWrap='wrap' gap='$3'>
                             {['latitude', 'longitude', 'heading', 'altitude'].map((key, index) => {
+                                const raw = get(location, `coords.${key}`);
+                                // The geolocation API reports -1 for a heading it
+                                // doesn't know, which was being shown verbatim.
+                                const isUnknown = raw === null || raw === undefined || Number.isNaN(raw) || (key === 'heading' && raw < 0);
+                                const decimals = key === 'latitude' || key === 'longitude' ? 5 : 1;
+
                                 return (
                                     <YStack key={index} width='45%' overflow='hidden'>
                                         <Text color='$textSecondary'>{translate(`DriverDashboardScreen.${key}`)}:</Text>
                                         <Text color='$textPrimary' numberOfLines={1}>
-                                            {get(location, `coords.${key}`)}
+                                            {isUnknown ? '—' : Number(raw).toFixed(decimals)}
                                         </Text>
                                     </YStack>
                                 );

@@ -2,6 +2,7 @@ import { faInfoCircle } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-native-fontawesome';
 import { useFocusEffect, useNavigation } from '@react-navigation/native';
 import { format } from 'date-fns';
+import { ar as arDateLocale } from 'date-fns/locale';
 import { useCallback, useEffect } from 'react';
 import { FlatList, RefreshControl } from 'react-native';
 import { Separator, Text, useTheme, XStack, YStack } from 'tamagui';
@@ -47,10 +48,11 @@ const DriverOrderManagementScreen = () => {
         nearbyOrders,
         reloadNearbyOrders,
         dismissedOrders,
-        setDimissedOrders,
     } = useOrderManager();
     const { addNotificationListener, removeNotificationListener } = useNotification();
-    const todayString = format(new Date(), 'EEEE');
+    // Without the locale this rendered an English weekday inside the Arabic
+    // title, e.g. "طلبات Tuesday".
+    const todayString = format(new Date(), 'EEEE', { locale: arDateLocale });
     const activeCurrentOrders = currentOrders.filter((order) => !['completed', 'created', 'canceled'].includes(order.getAttribute('status')));
     const stops = countStops(activeCurrentOrders);
     const distance = sumDistance(activeCurrentOrders);
@@ -99,13 +101,6 @@ const DriverOrderManagementScreen = () => {
         }, [])
     );
 
-    const handleAdhocDismissal = useCallback(
-        (order) => {
-            setDimissedOrders((prevDismissedOrders) => [...prevDismissedOrders, order.id]);
-        },
-        [setDimissedOrders]
-    );
-
     const handleAdhocAccept = useCallback(() => {
         reloadNearbyOrders();
         reloadCurrentOrders();
@@ -120,7 +115,6 @@ const DriverOrderManagementScreen = () => {
                     <AdhocOrderCard
                         order={order}
                         onPress={() => navigation.navigate('OrderModal', { order: order.serialize() })}
-                        onDismiss={handleAdhocDismissal}
                         onAccept={handleAdhocAccept}
                     />
                 </YStack>
