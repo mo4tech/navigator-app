@@ -6,7 +6,7 @@ import { FontAwesomeIcon } from '@fortawesome/react-native-fontawesome';
 import { faPenToSquare } from '@fortawesome/free-solid-svg-icons';
 import { singularize } from 'inflected';
 import { format } from 'date-fns';
-import { titleize, formatCurrency } from '../utils/format';
+import { titleize, translateStatus, formatCurrency } from '../utils/format';
 import { later } from '../utils';
 import { useAuth } from '../contexts/AuthContext';
 import { useTempStore } from '../contexts/TempStoreContext';
@@ -15,6 +15,7 @@ import Badge from '../components/Badge';
 import Spacer from '../components/Spacer';
 import useStorage from '../hooks/use-storage';
 import useFleetbase from '../hooks/use-fleetbase';
+import { translate } from '../utils/localize';
 
 const DriverReportScreen = () => {
     const theme = useTheme();
@@ -27,8 +28,8 @@ const DriverReportScreen = () => {
     const [currentTab, setCurrentTab] = useStorage('current_reports_tab', 'issue');
     const [isRefreshing, setIsRefreshing] = useState(false);
     const reportOptions = [
-        { value: 'issue', label: 'Issues' },
-        { value: 'fuel-report', label: 'Fuel Reports' },
+        { value: 'issue', label: translate('DriverReportScreen.issues') },
+        { value: 'fuel-report', label: translate('DriverReportScreen.fuelReports') },
     ];
     const currentIndex = reportOptions.findIndex((option) => option.value === currentTab);
     const content = useMemo(() => (currentTab === 'issue' ? issues : fuelReports), [currentTab, issues, fuelReports]);
@@ -107,16 +108,16 @@ const DriverReportScreen = () => {
                         <YStack pb='$2' px='$2' gap='$2'>
                             <XStack gap='$2'>
                                 <XStack gap='$2' alignItems='center'>
-                                    <Text fontWeight='bold'>Status:</Text>
+                                    <Text fontWeight='bold'>{translate('DriverReportScreen.status')}</Text>
                                     <Badge status={issue.status} alignSelf='flex-start' py='$1' px='$2' borderRadius='$3' numberOfLines={1} />
                                 </XStack>
                                 <XStack gap='$2' alignItems='center'>
-                                    <Text fontWeight='bold'>Priority:</Text>
+                                    <Text fontWeight='bold'>{translate('DriverReportScreen.priority')}</Text>
                                     <Badge status={issue.priority} alignSelf='flex-start' py='$1' px='$2' borderRadius='$3' numberOfLines={1} />
                                 </XStack>
                             </XStack>
                             <YStack flex={1} gap='$2'>
-                                <Text fontWeight='bold'>Report:</Text>
+                                <Text fontWeight='bold'>{translate('DriverReportScreen.report')}</Text>
                                 <Text color='$textSecondary' numberOfLines={3}>
                                     {issue.report}
                                 </Text>
@@ -126,23 +127,23 @@ const DriverReportScreen = () => {
                         <YStack bg='$background' pb='$2' gap='$2' borderBottomLeftRadius='$4' borderBottomRightRadius='$4'>
                             <YStack gap='$3'>
                                 <XStack gap='$2' px='$3' justifyContent='space-between'>
-                                    <Text fontWeight='bold'>Type:</Text>
-                                    <Text numberOfLines={1}>{titleize(issue.type) ?? 'N/A'}</Text>
+                                    <Text fontWeight='bold'>{translate('DriverReportScreen.type')}</Text>
+                                    <Text numberOfLines={1}>{translateStatus(issue.type) ?? translate('OrderScreen.na')}</Text>
                                 </XStack>
                                 <Separator />
                                 <XStack gap='$2' px='$3' justifyContent='space-between'>
-                                    <Text fontWeight='bold'>Category:</Text>
-                                    <Text numberOfLines={1}>{titleize(issue.category) ?? 'N/A'}</Text>
+                                    <Text fontWeight='bold'>{translate('DriverReportScreen.category')}</Text>
+                                    <Text numberOfLines={1}>{translateStatus(issue.category) ?? translate('OrderScreen.na')}</Text>
                                 </XStack>
                                 <Separator />
                                 <XStack gap='$2' px='$3' justifyContent='space-between'>
-                                    <Text fontWeight='bold'>Vehicle:</Text>
-                                    <Text numberOfLines={1}>{issue.vehicle_name ?? 'N/A'}</Text>
+                                    <Text fontWeight='bold'>{translate('DriverReportScreen.vehicle')}</Text>
+                                    <Text numberOfLines={1}>{issue.vehicle_name ?? translate('OrderScreen.na')}</Text>
                                 </XStack>
                                 <Separator />
                                 <XStack gap='$2' px='$3' pb='$2' justifyContent='space-between'>
-                                    <Text fontWeight='bold'>Reporter:</Text>
-                                    <Text numberOfLines={1}>{issue.reporter_name ?? 'N/A'}</Text>
+                                    <Text fontWeight='bold'>{translate('DriverReportScreen.reporter')}</Text>
+                                    <Text numberOfLines={1}>{issue.reporter_name ?? translate('OrderScreen.na')}</Text>
                                 </XStack>
                             </YStack>
                         </YStack>
@@ -181,7 +182,7 @@ const DriverReportScreen = () => {
                         </XStack>
                         <YStack px='$2' gap='$3'>
                             <XStack gap='$2' alignItems='center'>
-                                <Text fontWeight='bold'>Status:</Text>
+                                <Text fontWeight='bold'>{translate('DriverReportScreen.status')}</Text>
                                 <Badge status={fuelReport.status} alignSelf='flex-start' py='$1' px='$2' borderRadius='$3' numberOfLines={1} />
                             </XStack>
                             <XStack space='$2'>
@@ -200,18 +201,18 @@ const DriverReportScreen = () => {
                         <YStack bg='$background' pb='$2' gap='$2' borderBottomLeftRadius='$4' borderBottomRightRadius='$4'>
                             <YStack gap='$3'>
                                 <XStack gap='$2' px='$3' justifyContent='space-between'>
-                                    <Text fontWeight='bold'>Odometer:</Text>
-                                    <Text numberOfLines={1}>{fuelReport.odometer ?? 'N/A'}</Text>
+                                    <Text fontWeight='bold'>{translate('DriverReportScreen.odometer')}</Text>
+                                    <Text numberOfLines={1}>{fuelReport.odometer ?? translate('OrderScreen.na')}</Text>
                                 </XStack>
                                 <Separator />
                                 <XStack gap='$2' px='$3' justifyContent='space-between'>
-                                    <Text fontWeight='bold'>Volume:</Text>
-                                    <Text numberOfLines={1}>{`${fuelReport.volume} ${fuelReport.metric_unit}` ?? 'N/A'}</Text>
+                                    <Text fontWeight='bold'>{translate('DriverReportScreen.volume')}</Text>
+                                    <Text numberOfLines={1}>{`${fuelReport.volume} ${fuelReport.metric_unit}` ?? translate('OrderScreen.na')}</Text>
                                 </XStack>
                                 <Separator />
                                 <XStack gap='$2' px='$3' pb='$2' justifyContent='space-between'>
-                                    <Text fontWeight='bold'>Cost:</Text>
-                                    <Text numberOfLines={1}>{formatCurrency(fuelReport.amount, fuelReport.currency) ?? 'N/A'}</Text>
+                                    <Text fontWeight='bold'>{translate('DriverReportScreen.cost')}</Text>
+                                    <Text numberOfLines={1}>{formatCurrency(fuelReport.amount, fuelReport.currency) ?? translate('OrderScreen.na')}</Text>
                                 </XStack>
                             </YStack>
                         </YStack>

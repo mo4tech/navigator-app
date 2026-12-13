@@ -12,6 +12,7 @@ import { useAuth } from '../contexts/AuthContext';
 import useSocketClusterClient from '../hooks/use-socket-cluster-client';
 import ChatParticipantAvatar from '../components/ChatParticipantAvatar';
 import BottomSheetSelect from '../components/BottomSheetSelect';
+import { translate } from '../utils/localize';
 
 const ChatParticipantsScreen = ({ route }) => {
     const theme = useTheme();
@@ -54,15 +55,15 @@ const ChatParticipantsScreen = ({ route }) => {
     const handleRemoveParticipant = useCallback(
         (participant) => {
             Alert.alert(
-                'Confirmation',
-                'Are you sure you wish to remove this participant from the chat?',
+                translate('common.confirmation'),
+                translate('ChatParticipantsScreen.removeMessage'),
                 [
                     {
-                        text: 'Cancel',
+                        text: translate('common.cancel'),
                         style: 'cancel',
                     },
                     {
-                        text: 'Remove Participant',
+                        text: translate('ChatParticipantsScreen.removeParticipant'),
                         onPress: async () => {
                             synchronouslyRemoveParticipant(participant);
                             await removeParticipant(channel, participant);
@@ -127,7 +128,7 @@ const ChatParticipantsScreen = ({ route }) => {
                                     <Button.Icon>
                                         <FontAwesomeIcon icon={faTrash} color={theme['$errorText'].val} />
                                     </Button.Icon>
-                                    <Button.Text color='$errorText'>Remove</Button.Text>
+                                    <Button.Text color='$errorText'>{translate('common.remove')}</Button.Text>
                                 </Button>
                             </YStack>
                         )}
@@ -160,7 +161,7 @@ const ChatParticipantsScreen = ({ route }) => {
                             <Button.Icon>
                                 <FontAwesomeIcon icon={faPlus} color={theme['$infoText'].val} />
                             </Button.Icon>
-                            <Button.Text color='$infoText'>Add Participant</Button.Text>
+                            <Button.Text color='$infoText'>{translate('ChatParticipantsScreen.addParticipant')}</Button.Text>
                         </Button>
                     </YStack>
                 </XStack>
@@ -201,7 +202,7 @@ const ChatParticipantsScreen = ({ route }) => {
                         </Pressable>
                     );
                 }}
-                title='Select Participant'
+                title={translate('ChatParticipantsScreen.selectParticipant')}
                 virtual={true}
                 renderInPlace={false}
                 portalHost='ChatParticipantsPortal'

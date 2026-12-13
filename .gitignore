@@ -96,5 +96,10 @@ navigator.config.js
 vendor
 *.pxd
 
-# Yarn lock file
-yarn.lock
+# yarn.lock is deliberately committed: this is an application, not a library,
+# so builds should be reproducible, and CI cannot install without it.
+
+# Google Cloud / Firebase service account keys — private credentials, never commit
+*-service-account*.json
+botit-*.json
+service-account*.json

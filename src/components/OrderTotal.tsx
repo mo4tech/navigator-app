@@ -4,6 +4,7 @@ import { FlatList } from 'react-native';
 import { Spinner, Text, YStack, XStack, Separator, useTheme } from 'tamagui';
 import { formatCurrency, numbersOnly } from '../utils/format';
 import { percentage } from '../utils/math';
+import { translate } from '../utils/localize';
 
 const calculateTip = (tip, subtotal) => {
     let amount = tip;
@@ -34,21 +35,24 @@ const OrderTotal = ({ order }) => {
     const lineItems = useMemo(() => {
         const items = [
             {
-                name: 'Subtotal',
+                key: 'subtotal',
+                name: translate('OrderTotal.subtotal'),
                 value: subtotal,
             },
         ];
 
         if (deliveryFee && !isPickup) {
             items.push({
-                name: 'Delivery Fee',
+                key: 'deliveryFee',
+                name: translate('OrderTotal.deliveryFee'),
                 value: deliveryFee,
             });
         }
 
         if (deliveryTip) {
             items.push({
-                name: 'Delivery Tip',
+                key: 'deliveryTip',
+                name: translate('OrderTotal.deliveryTip'),
                 value: calculateTip(deliveryTip, subtotal),
                 tip: deliveryTip,
             });
@@ -56,14 +60,16 @@ const OrderTotal = ({ order }) => {
 
         if (tip) {
             items.push({
-                name: 'Tip',
+                key: 'tip',
+                name: translate('OrderTotal.tip'),
                 value: calculateTip(tip, subtotal),
                 tip,
             });
         }
 
         items.push({
-            name: 'Total',
+            key: 'total',
+            name: translate('OrderTotal.total'),
             value: total,
         });
 
@@ -87,7 +93,7 @@ const OrderTotal = ({ order }) => {
                                 </Text>
                             </YStack>
                             <YStack justifyContent='flex-end'>
-                                <Text size='$5' color='$textPrimary' fontWeight={item.name === 'Total' ? 'bold' : 'normal'}>
+                                <Text size='$5' color='$textPrimary' fontWeight={item.key === 'total' ? 'bold' : 'normal'}>
                                     {formatCurrency(item.value, currency)} {typeof item.tip === 'string' && item.tip.endsWith('%') && `(${tip})`}
                                 </Text>
                             </YStack>

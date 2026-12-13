@@ -6,6 +6,10 @@ on:
     push:
         branches: [main]
         tags: ['v*']
+    # This repository is a fork, and GitHub disables Actions on forks until an
+    # admin enables them. Without a manual trigger there is no way to start a
+    # run to confirm the workflow is healthy once that is done.
+    workflow_dispatch:
 
 env:
     FLEETBASE_KEY: ${{ secrets.FLEETBASE_KEY }}
@@ -25,14 +29,14 @@ jobs:
             - name: Setup Node.js
               uses: actions/setup-node@v4
               with:
-                  node-version: '18'
+                  node-version: '20'
                   cache: 'yarn'
 
             - name: Enable Corepack
               run: corepack enable
 
-            - name: Activate Yarn 3.6.4
-              run: corepack prepare yarn@3.6.4 --activate
+            - name: Activate Yarn 1.22.19
+              run: corepack prepare yarn@1.22.19 --activate
 
             - name: Get yarn cache directory path
               id: yarn-cache-dir-path
@@ -48,12 +52,12 @@ jobs:
                       ${{ runner.os }}-yarn-
 
             - name: Install dependencies
-              run: yarn install --immutable
+              run: yarn install --frozen-lockfile
 
             - name: Create .env file
               run: |
                   echo "APP_LINK_PREFIX=${{ secrets.APP_LINK_PREFIX }}" > .env
-                  echo "FLEETBASE_KEY=${{ secrets.FLEETBASE_KEY }}" > .env
+                  echo "FLEETBASE_KEY=${{ secrets.FLEETBASE_KEY }}" >> .env
                   echo "GOOGLE_MAPS_API_KEY=${{ secrets.GOOGLE_MAPS_API_KEY }}" >> .env
                   echo "FACEBOOK_APP_ID=${{ secrets.FACEBOOK_APP_ID }}" >> .env
                   echo "FACEBOOK_CLIENT_TOKEN=${{ secrets.FACEBOOK_CLIENT_TOKEN }}" >> .env
@@ -79,14 +83,14 @@ jobs:
             - name: Setup Node.js
               uses: actions/setup-node@v4
               with:
-                  node-version: '18'
+                  node-version: '20'
                   cache: 'yarn'
 
             - name: Enable Corepack
               run: corepack enable
 
-            - name: Activate Yarn 3.6.4
-              run: corepack prepare yarn@3.6.4 --activate
+            - name: Activate Yarn 1.22.19
+              run: corepack prepare yarn@1.22.19 --activate
 
             - name: Cache yarn dependencies
               uses: actions/cache@v4
@@ -99,12 +103,12 @@ jobs:
                       ${{ runner.os }}-deps-
 
             - name: Install dependencies
-              run: yarn install --immutable
+              run: yarn install --frozen-lockfile
 
             - name: Create .env file
               run: |
                   echo "APP_LINK_PREFIX=${{ secrets.APP_LINK_PREFIX }}" > .env
-                  echo "FLEETBASE_KEY=${{ secrets.FLEETBASE_KEY }}" > .env
+                  echo "FLEETBASE_KEY=${{ secrets.FLEETBASE_KEY }}" >> .env
                   echo "GOOGLE_MAPS_API_KEY=${{ secrets.GOOGLE_MAPS_API_KEY }}" >> .env
                   echo "FACEBOOK_APP_ID=${{ secrets.FACEBOOK_APP_ID }}" >> .env
                   echo "FACEBOOK_CLIENT_TOKEN=${{ secrets.FACEBOOK_CLIENT_TOKEN }}" >> .env
@@ -222,14 +226,14 @@ jobs:
             - name: Setup Node.js
               uses: actions/setup-node@v4
               with:
-                  node-version: '18'
+                  node-version: '20'
                   cache: 'yarn'
 
             - name: Enable Corepack
               run: corepack enable
 
-            - name: Activate Yarn 3.6.4
-              run: corepack prepare yarn@3.6.4 --activate
+            - name: Activate Yarn 1.22.19
+              run: corepack prepare yarn@1.22.19 --activate
 
             - name: Cache yarn dependencies
               uses: actions/cache@v4
@@ -242,12 +246,12 @@ jobs:
                       ${{ runner.os }}-deps-
 
             - name: Install dependencies
-              run: yarn install --immutable
+              run: yarn install --frozen-lockfile
 
             - name: Create .env file
               run: |
                   echo "APP_LINK_PREFIX=${{ secrets.APP_LINK_PREFIX }}" > .env
-                  echo "FLEETBASE_KEY=${{ secrets.FLEETBASE_KEY }}" > .env
+                  echo "FLEETBASE_KEY=${{ secrets.FLEETBASE_KEY }}" >> .env
                   echo "GOOGLE_MAPS_API_KEY=${{ secrets.GOOGLE_MAPS_API_KEY }}" >> .env
                   echo "FACEBOOK_APP_ID=${{ secrets.FACEBOOK_APP_ID }}" >> .env
                   echo "FACEBOOK_CLIENT_TOKEN=${{ secrets.FACEBOOK_CLIENT_TOKEN }}" >> .env
@@ -324,22 +328,22 @@ jobs:
             - name: Setup Node.js
               uses: actions/setup-node@v4
               with:
-                  node-version: '18'
+                  node-version: '20'
                   cache: 'yarn'
 
             - name: Enable Corepack
               run: corepack enable
 
-            - name: Activate Yarn 3.6.4
-              run: corepack prepare yarn@3.6.4 --activate
+            - name: Activate Yarn 1.22.19
+              run: corepack prepare yarn@1.22.19 --activate
 
             - name: Install dependencies
-              run: yarn install --immutable
+              run: yarn install --frozen-lockfile
 
             - name: Create .env file
               run: |
                   echo "APP_LINK_PREFIX=${{ secrets.APP_LINK_PREFIX }}" > .env
-                  echo "FLEETBASE_KEY=${{ secrets.FLEETBASE_KEY }}" > .env
+                  echo "FLEETBASE_KEY=${{ secrets.FLEETBASE_KEY }}" >> .env
                   echo "GOOGLE_MAPS_API_KEY=${{ secrets.GOOGLE_MAPS_API_KEY }}" >> .env
                   echo "FACEBOOK_APP_ID=${{ secrets.FACEBOOK_APP_ID }}" >> .env
                   echo "FACEBOOK_CLIENT_TOKEN=${{ secrets.FACEBOOK_CLIENT_TOKEN }}" >> .env
@@ -393,22 +397,22 @@ jobs:
             - name: Setup Node.js
               uses: actions/setup-node@v4
               with:
-                  node-version: '18'
+                  node-version: '20'
                   cache: 'yarn'
 
             - name: Enable Corepack
               run: corepack enable
 
-            - name: Activate Yarn 3.6.4
-              run: corepack prepare yarn@3.6.4 --activate
+            - name: Activate Yarn 1.22.19
+              run: corepack prepare yarn@1.22.19 --activate
 
             - name: Install dependencies
-              run: yarn install --immutable
+              run: yarn install --frozen-lockfile
 
             - name: Create .env file
               run: |
                   echo "APP_LINK_PREFIX=${{ secrets.APP_LINK_PREFIX }}" > .env
-                  echo "FLEETBASE_KEY=${{ secrets.FLEETBASE_KEY }}" > .env
+                  echo "FLEETBASE_KEY=${{ secrets.FLEETBASE_KEY }}" >> .env
                   echo "GOOGLE_MAPS_API_KEY=${{ secrets.GOOGLE_MAPS_API_KEY }}" >> .env
                   echo "FACEBOOK_APP_ID=${{ secrets.FACEBOOK_APP_ID }}" >> .env
                   echo "FACEBOOK_CLIENT_TOKEN=${{ secrets.FACEBOOK_CLIENT_TOKEN }}" >> .env

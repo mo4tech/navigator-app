@@ -12,8 +12,9 @@ import { getDriverFuelReportStatuses, FuelReportStatus } from '../constants/Enum
 import BottomSheetSelect from '../components/BottomSheetSelect';
 import UnitInput from '../components/UnitInput';
 import MoneyInput from '../components/MoneyInput';
+import { translate } from '../utils/localize';
 
-const FuelReportForm = ({ value = {}, onSubmit, isSubmitting = false, submitText = 'Publish Fuel Report' }) => {
+const FuelReportForm = ({ value = {}, onSubmit, isSubmitting = false, submitText = translate('FuelReportForm.publish') }) => {
     const theme = useTheme();
     const navigation = useNavigation();
     const insets = useSafeAreaInsets();
@@ -68,7 +69,7 @@ const FuelReportForm = ({ value = {}, onSubmit, isSubmitting = false, submitText
                             optionLabel='value'
                             optionValue='key'
                             onChange={(value) => handleUpdateFuelReport('status', value)}
-                            title='Select Fuel Report Status'
+                            title={translate('FuelReportForm.selectStatus')}
                             humanize={true}
                             portalHost='FuelReportFormPortal'
                             snapTo='100%'
@@ -83,7 +84,7 @@ const FuelReportForm = ({ value = {}, onSubmit, isSubmitting = false, submitText
                             value={fuelReport.odometer}
                             onChangeText={(text) => handleUpdateFuelReport('odometer', text)}
                             keyboardType='phone-pad'
-                            placeholder='Input your current odometer...'
+                            placeholder={translate('FuelReportForm.odometerPlaceholder')}
                             borderWidth={1}
                             color='$textPrimary'
                             borderColor='$borderColor'
@@ -101,7 +102,7 @@ const FuelReportForm = ({ value = {}, onSubmit, isSubmitting = false, submitText
                                 handleUpdateFuelReport('volume', value);
                                 handleUpdateFuelReport('metric_unit', unit);
                             }}
-                            placeholder='Input fuel volume...'
+                            placeholder={translate('FuelReportForm.volumePlaceholder')}
                             portalHost='FuelReportFormPortal'
                             onBottomSheetPositionChanged={setIsBottomSheetPresenting}
                         />
@@ -117,7 +118,7 @@ const FuelReportForm = ({ value = {}, onSubmit, isSubmitting = false, submitText
                                 handleUpdateFuelReport('amount', value);
                                 handleUpdateFuelReport('currency', currency);
                             }}
-                            placeholder='Input fuel costs...'
+                            placeholder={translate('FuelReportForm.costPlaceholder')}
                             portalHost='FuelReportFormPortal'
                             onBottomSheetPositionChanged={setIsBottomSheetPresenting}
                         />

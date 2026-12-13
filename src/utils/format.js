@@ -2,6 +2,16 @@ import getCurrency from './currencies';
 import countryLocaleMap from 'country-locale-map';
 import { isNone, isArray, isObject, defaults } from './';
 import { isToday, isYesterday, isThisWeek, isThisYear, format, differenceInMinutes, differenceInHours } from 'date-fns';
+import { ar as arDateLocale } from 'date-fns/locale';
+// Imported directly rather than through ./localize, which reaches back into
+// utils/index and would close an import cycle through this file.
+import I18n from 'react-native-i18n';
+
+// Short local aliases so the helpers below read cleanly.
+const t = (key, options) => I18n.t(key, options);
+
+// date-fns needs its own locale object; everything else keys off I18n.
+const dateLocale = () => (String(I18n.locale ?? '').startsWith('ar') ? arDateLocale : undefined);
 
 export const defaultCurrenyOptions = {
     symbol: '$', // default currency symbol is '$'
@@ -157,12 +167,12 @@ export function formatCurrency(amount = 0, currency = 'USD', currencyDisplay = '
 
 export function formatMeters(meters) {
     if (meters < 1000) {
-        return `${meters} meters`;
+        return `${Math.round(meters)} ${t('units.meters')}`;
     } else {
         const km = meters / 1000;
         // Round to one decimal place
         const roundedKm = Math.round(km * 10) / 10;
-        return `${roundedKm} km`;
+        return `${roundedKm} ${t('units.km')}`;
     }
 }
 
@@ -294,19 +304,19 @@ export function formatDuration(secs) {
     let parts = [];
 
     if (time.h) {
-        parts.push(`${time.h}h`);
+        parts.push(`${time.h} ${t('units.hour')}`);
     }
 
     if (time.m) {
-        parts.push(`${time.m}m`);
+        parts.push(`${time.m} ${t('units.minute')}`);
     }
 
     if (parts.length < 2 && time.s) {
-        parts.push(`${time.s}s`);
+        parts.push(`${time.s} ${t('units.second')}`);
     }
 
     if (parts.length === 0) {
-        parts.push('0s');
+        parts.push(`0 ${t('units.second')}`);
     }
 
     return parts.join(' ');
@@ -376,38 +386,63 @@ export function formatWhatsAppTimestamp(date) {
     const minutesDiff = differenceInMinutes(now, date);
     const hoursDiff = differenceInHours(now, date);
 
+    const locale = dateLocale();
+
     // Less than 1 minute ago
     if (minutesDiff < 1) {
-        return 'Just now';
+        return t('units.justNow');
     }
 
     // Less than 60 minutes ago
     if (minutesDiff < 60) {
-        return `${minutesDiff} minute${minutesDiff > 1 ? 's' : ''} ago`;
+        return minutesDiff === 1 ? t('units.oneMinuteAgo') : t('units.minutesAgo', { count: minutesDiff });
     }
 
     // Same day
     if (isToday(date)) {
-        return format(date, 'p'); // time like 3:45 PM or 15:45
+        return format(date, 'p', { locale }); // time like 3:45 PM or 15:45
     }
 
     // Yesterday
     if (isYesterday(date)) {
-        return 'Yesterday';
+        return t('units.yesterday');
     }
 
     // Within the current week (not including today or yesterday)
     if (isThisWeek(date, { weekStartsOn: 1 })) {
-        return format(date, 'EEEE'); // Day of the week, e.g., "Tuesday"
+        return format(date, 'EEEE', { locale }); // Day of the week, e.g., "Tuesday" / "الثلاثاء"
     }
 
     // Within this year
     if (isThisYear(date)) {
-        return format(date, 'd MMM'); // e.g., "5 Mar"
+        return format(date, 'd MMM', { locale }); // e.g., "5 Mar" / "٥ مارس"
     }
 
     // Older than this year
-    return format(date, 'MM/dd/yy'); // 03/05/24
+    return format(date, 'dd/MM/yy', { locale }); // 05/03/24
+}
+
+/**
+ * Display label for a status / type / priority value coming off the API.
+ *
+ * The raw value is what the backend stores and expects back, so it is never
+ * translated in place -- this only produces something to show. Falls back to
+ * the old titleize() behaviour for any value we don't have a string for.
+ */
+export function translateStatus(status) {
+    if (!status || typeof status !== 'string') {
+        return status;
+    }
+
+    const key = status.trim().toLowerCase().replace(/[\s-]+/g, '_');
+    const translated = t(`orderStatuses.${key}`);
+
+    // react-native-i18n returns a "[missing ...]" marker rather than throwing.
+    if (!translated || translated.includes('missing')) {
+        return titleize(status);
+    }
+
+    return translated;
 }
 
 export function smartHumanize(string) {

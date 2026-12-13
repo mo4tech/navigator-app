@@ -11,6 +11,7 @@ import PhoneInput from '../components/PhoneInput';
 import BackButton from '../components/BackButton';
 import Input from '../components/Input';
 import LinearGradient from 'react-native-linear-gradient';
+import { translate } from '../utils/localize';
 
 const CreateAccountScreen = ({ route }) => {
     const params = route.params || {};
@@ -26,7 +27,7 @@ const CreateAccountScreen = ({ route }) => {
         }
 
         if (!isValidPhoneNumber(phone)) {
-            return toast.error('Invalid phone number provided.');
+            return toast.error(translate('CreateAccountScreen.invalidPhone'));
         }
 
         try {
@@ -53,7 +54,7 @@ const CreateAccountScreen = ({ route }) => {
                         </Text>
                     </XStack>
                     <YStack space='$3'>
-                        <Input value={name} onChangeText={(text) => setName(text)} placeholder='Enter your name' />
+                        <Input value={name} onChangeText={(text) => setName(text)} placeholder={translate('common.enterYourName')} />
                         <PhoneInput value={phone} onChange={(phoneNumber) => setPhone(phoneNumber)} />
                     </YStack>
                     <Button size='$5' mt='$2' onPress={handleSendVerificationCode} bg='$primary' width='100%' opacity={isSendingCode ? 0.75 : 1} disabled={isSendingCode} rounded>
